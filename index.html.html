@@ -1,0 +1,203 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Дубровский — тест по литературе</title>
+<style>
+:root{color-scheme:light;--ink:#192e2a;--muted:#4e625b;--green:#145142;--soft:#edf5f0;--edge:#cbdad2}
+*{box-sizing:border-box}body{margin:0;background:#f4f6f1;color:var(--ink);font:17px/1.55 system-ui,sans-serif}
+header{background:#193e35;color:#fff;padding:1.5rem max(1rem,calc((100vw - 770px)/2));border-bottom:4px solid #b69761}
+header p{margin:0;color:#e0eae2}h1,h2{font-family:Georgia,serif;line-height:1.2}h1{font-size:clamp(2.15rem,8vw,3.3rem);margin:.22rem 0}.wrap{max-width:804px;margin:auto;padding:1rem}
+main{background:white;border:1px solid var(--edge);border-radius:18px;padding:clamp(1rem,4vw,2rem);box-shadow:0 10px 32px #1a3a2310}
+h2{font-size:1.65rem;margin:0 0 .8rem}h3{font-size:1.1rem}.meta{color:var(--muted)}.bar{display:flex;gap:.65rem;align-items:center;flex-wrap:wrap;margin:1rem 0 0}
+button,input,textarea{font:inherit}button{min-height:45px;min-width:45px;padding:.55rem .9rem;border-radius:9px;border:1px solid #829f92;background:white;color:var(--green);cursor:pointer;font-weight:650}
+button.primary{background:var(--green);color:white;border-color:var(--green)}button:disabled{opacity:.42;cursor:default}
+button:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid #a86c1a;outline-offset:3px}
+input[type=text],textarea{display:block;width:100%;padding:.65rem;border:1px solid #789388;border-radius:8px;color:var(--ink);background:#fff}input.code{max-width:13rem;text-transform:uppercase;letter-spacing:.16em}textarea{resize:vertical;min-height:6rem}
+label{display:block;margin:.75rem 0 .28rem}label.option{display:flex;align-items:center;gap:.65rem;padding:.6rem .7rem;border:1px solid var(--edge);border-radius:8px;cursor:pointer}label.option:has(:checked){background:var(--soft);border-color:var(--green)}input[type=radio]{width:1.1rem;height:1.1rem;flex:none;accent-color:var(--green)}
+fieldset{border:0;margin:.9rem 0;padding:0;min-width:0}legend{font-weight:650;padding:0}nav{display:flex;flex-wrap:wrap;gap:.4rem;margin:0 0 1.2rem}nav button[aria-current]{background:var(--green);color:white}nav button.done:not([aria-current]){background:var(--soft);border-color:var(--green)}
+aside{background:var(--soft);border-left:4px solid #4f8b70;padding:.6rem .9rem;border-radius:4px;margin:.85rem 0}.stack{padding:0;list-style:none}.stack li{display:grid;grid-template-columns:1fr auto;gap:.5rem;align-items:center;border:1px solid var(--edge);padding:.45rem;border-radius:8px;margin:.35rem 0}.stack button{padding:.3rem}.stack span.actions{display:flex;gap:.25rem}
+#error{min-height:1.55em;color:#8e3323;margin:.7rem 0 0}.answer{white-space:pre-wrap;overflow-wrap:anywhere}.issue{border-top:1px solid var(--edge);padding:.65rem 0}.issue p{margin:.35rem 0}.report-code{overflow-wrap:anywhere}.score{font-size:1.7rem;font-weight:750}.report-part{margin:1.2rem 0}
+@page{size:A4;margin:15mm}@media print{body{background:white;font-size:11pt}header{background:white;color:#222;padding:0;border-bottom:1px solid #888}header p{color:#222}h1{font-size:24pt}.wrap{max-width:none;margin:0;padding:0}main{border:0;border-radius:0;box-shadow:none;padding:12pt 0}.screen,#error{display:none!important}.issue{break-inside:avoid}h2,h3{break-after:avoid}.answer{orphans:2;widows:2}}
+</style>
+</head>
+<body>
+<header><p>А. С. Пушкин · Литература, 6 класс</p><h1>Дубровский</h1></header>
+<div class="wrap"><main><div id="app"></div><p id="error" role="alert"></p></main></div>
+<script>
+"use strict";
+const banks=[[[["Назови имение Андрея Дубровского, ставшее предметом судебного спора.","Кистенёвка"],["Под какой фамилией Владимир жил у Троекурова, выдавая себя за учителя?","Дефорж"],["Кто запер дверь дома, в котором остались приказные?","Архип"]],[["Главы VIII, X и XI","Учителя запирают с медведем. Позже Спицын узнаёт, кто перед ним. Затем повествователь возвращается к более ранней встрече на станции.",["Встреча Владимира с французским учителем","Испытание медведем","Спицын узнаёт, кто перед ним"],[0,1,2],[1,2,0]],["Глава III","Егоровна отправляет письмо. Повествователь вспоминает учёбу Владимира. Затем Гриша подаёт Владимиру письмо.",["Егоровна отправляет письмо","Владимир учится в Кадетском корпусе","Гриша подаёт Владимиру письмо"],[1,0,2],[0,1,2]],["Рассказ Анны Савишны, глава IX","Приказчик приходит домой и заявляет об ограблении. Позже приезжает гость. При нём приказчик признаётся, что на дороге ему вернули деньги.",["Приказчику возвращают деньги","Приказчик заявляет об ограблении","К Анне Савишне приезжает гость"],[0,1,2],[1,2,0]]],[["Чем различаются действия помещиков после ссоры?",["Андрей Дубровский требует прислать псаря, Троекуров прибегает к суду.","Троекуров требует прислать псаря, Андрей Дубровский обращается к Шабашкину.","Оба ищут примирения через посредника."],0],["Как Маша и Троекуров понимают право решать вопрос о её браке?",["Оба отдают решение князю.","Маша хочет иметь право отказаться, отец считает себя вправе решить за неё.","Маша полагается на волю отца, а он ждёт её согласия."],1],["Как Владимир и Архип относятся к судьбе приказных в ночь пожара?",["Оба хотят дать приказным выйти.","Владимир велит запереть дверь, Архип пытается отпереть её.","Владимир распоряжается проверить и при необходимости отпереть дверь, а Архип её запирает."],2]],[["Спицын носит деньги в суме под рубашкой. Что показывает эта деталь?",["Он хочет одолжить деньги гостям.","Он боится потерять деньги и держит их при себе.","Он уверен, что деньгам ничего не угрожает."],1],["Архип рискует собой, чтобы спасти кошку. Как эта деталь дополняет его образ?",["Он способен на сострадание, хотя с приказными поступает жестоко.","Он бросается на крышу, чтобы отвлечь внимание от пожара.","Он спасает кошку по поручению Владимира."],0],["Егоровна называет Владимира «соколик мой ясный». Что передаёт это обращение?",["Официальную сдержанность.","Уважение к его воинскому званию.","Тепло и заботу близкого человека."],2]],[["Почему Спицын просится ночевать к учителю и чем это оборачивается?",["Он надеется на защиту, а ночью учитель забирает его деньги.","Он проверяет подозрения о личности учителя и добивается признания.","Он ищет место для денег, а теряет их по вине слуг."],0],["Зачем Маша пишет Верейскому и как он поступает с письмом?",["Она уточняет дату свадьбы, а князь передаёт вопрос отцу.","Она надеется, что князь откажется от брака, а он показывает письмо её отцу.","Она просит передать весть Владимиру, а князь отдаёт письмо её брату."],1],["Для чего Владимир договаривается с французским учителем на станции?",["Узнать распорядок дома и получать новости от француза.","Выяснить судьбу имения и получить документы суда.","Получить бумаги француза и занять его место в доме Троекурова."],2]],[["Что становится завязкой конфликта Троекурова и Андрея Дубровского?",["Рассказ об их давней дружбе.","Ссора после слов псаря.","Оглашение судебного решения."],1],["Где проявляется речевая характеристика Спицына?",["Он смешивает русские и французские слова в разговоре с учителем.","Он носит деньги под рубашкой.","Он осматривает замки и окна."],0],["Какой вопрос читатель может поставить в связи со сценой у кареты после венчания?",["Можно ли отказаться от мести за зло, причинённое семье?","Имеет ли отец право решать судьбу дочери?","Как поступить, если возможность уехать с любимым появилась после брачной клятвы?"],2]],[["Как ты оцениваешь попытку Троекурова примириться после суда? Объясни, что могло побудить его поехать к Андрею Дубровскому, и приведи деталь эпизода."],["Как ты оцениваешь решение Владимира отказаться от мести Троекурову? Объясни, что повлияло на него, и приведи деталь разговора с Машей."],["Как ты оцениваешь отказ Маши уехать с Дубровским после венчания? Объясни её выбор и приведи деталь сцены у кареты."]]],[[["Как зовут брата Маши, которому она поручает отнести кольцо в дупло?","Саша|Александр","Вспомни, кого Маша зовёт из окна."],["Назови имение Андрея Дубровского, из-за которого возник спор.","Кистенёвка","Вспомни, куда Владимир приезжает после письма о болезни отца."],["Кто отправил Владимиру письмо о болезни отца? Впиши, как её называют в романе.","Егоровна","Вспомни, кто ухаживал за отцом Владимира."]],[["Главы VIII, X и XI","Сначала читатель видит испытание учителя медведем. Позже повествователь объясняет, как Владимир встретил французского учителя на станции ещё до приезда в дом Троекурова.",["Встреча Владимира с французским учителем","Испытание медведем"],[0,1],[1,0]],["Глава III","Сначала Егоровна отправляет письмо. Затем повествователь рассказывает, где Владимир учился до начала службы.",["Егоровна отправляет письмо","Владимир учится в Кадетском корпусе"],[1,0],[0,1]],["Рассказ Анны Савишны, глава IX","Приказчик приходит домой и говорит об ограблении. Позже он признаётся, что на дороге ему вернули деньги.",["Приказчику возвращают деньги","Приказчик заявляет об ограблении"],[0,1],[1,0]]],[["Кто после ссоры обратился к Шабашкину из-за имения?",["Андрей Дубровский","Троекуров"],1,"Вспомни, кто хотел наказать соседа за непокорность."],["Кто настаивает, чтобы Маша вышла за князя вопреки её желанию?",["Троекуров","Маша"],0,"Вспомни разговор дочери с отцом перед свадьбой."],["Кто хочет оставить приказным возможность выйти из горящего дома?",["Архип","Владимир"],1,"Вспомни, кто даёт распоряжение, а кто поступает по-своему."]],[["Егоровна говорит Владимиру «соколик мой ясный». Как она относится к нему?",["С теплом и заботой.","Строго и отстранённо."],0,"Произнеси обращение вслух. Как оно звучит?"],["Архип рискует собой, чтобы спасти кошку. Что это о нём говорит?",["Он старается уберечь имущество.","Он способен пожалеть живое существо."],1,"Подумай, ради кого он рискует."],["Троекуров замечает, что приметы Владимира подходят многим людям. Что это означает?",["По описанию трудно его узнать.","По описанию легко его отличить."],0,"Подумай, часто ли встречаются люди среднего роста с русыми волосами."]],[[["Зачем Спицын просится ночевать к учителю?",["С ним кажется безопаснее.","Хочет заняться французским."],0],["Что происходит ночью?",["Учитель предупреждает о ворах.","Учитель сам забирает деньги."],1],"Вспомни, чего Спицын боялся и кого увидел, когда проснулся."],[["Зачем Маша пишет Верейскому?",["Хочет узнать дату свадьбы.","Хочет уговорить его отказаться от брака."],1],["Что князь делает с письмом?",["Показывает его Троекурову.","Возвращает Маше."],0],"Подумай, хотела ли Маша этого брака и кто ещё узнал о письме."],[["Зачем Троекуров едет к Андрею Дубровскому после суда?",["Хочет примириться.","Хочет немедленно выселить соседа."],0],["Что происходит, когда Андрей Дубровский видит соседа из окна?",["Он выходит встретить его.","Ему становится плохо."],1],"Вспомни, что Троекуров решил перед поездкой и успели ли соседи поговорить."]],[["Завязка — событие, с которого начинает развиваться конфликт. Какая сцена начинает ссору соседей?",["Суд объявляет решение.","После слов псаря помещики ссорятся."],1,"Герои уже поссорились к этому моменту или только начинают ссориться?"],["Речевая характеристика помогает понять героя по его речи. В каком примере важны слова Спицына?",["Он смешивает французские и русские слова.","Он проверяет дверь и окна."],0,"В каком примере говорится о том, как он разговаривает?"],["Проблема эпизода — вопрос, над которым заставляет задуматься сцена. Какой вопрос возникает в разговоре у кареты?",["Стоит ли верить слухам о незнакомых людях?","Как поступить, если обещание и желание ведут к разным решениям?"],1,"Вспомни, почему уехать с Владимиром для Маши стало труднее после венчания."]],[["Троекуров после суда едет к Андрею Дубровскому.",["Зачем он поехал?","Какая деталь помогла тебе это понять?","Как ты оцениваешь его решение и почему?"],"Перечитай начало главы IV. Посмотри, о чём Троекуров думает перед поездкой."],["Владимир отказывается от мести Троекурову.",["Что повлияло на Владимира?","Какие его слова помогли это понять?","Как ты оцениваешь его решение и почему?"],"Перечитай разговор у беседки в главе XII. Начни так: «На решение Владимира повлияло…»"],["После венчания Маша отказывается уехать с Дубровским.",["Почему Маша отказалась?","Какие её слова помогают это понять?","Как ты оцениваешь её решение и почему?"],"Перечитай сцену у кареты в главе XVIII. Начни так: «Маша решила остаться, потому что…»"]]]];
+const roster={"K7MX":[0,[[0,0,0,1,1,1,0],[2,1,1,0,2,2,1],[1,2,2,2,0,0,2]],1],"H9TN":[0,[[2,1,1,0,2,0,1],[1,2,2,2,0,1,2],[0,0,0,1,1,2,0]],3],"X3GC":[0,[[2,2,0,2,0,1,2],[0,0,1,1,1,0,0],[1,1,2,0,2,2,1]],4],"D8JK":[0,[[0,0,1,1,1,1,0],[2,1,0,2,0,2,1],[1,2,2,0,2,0,2]],6],"V5RH":[0,[[1,1,2,2,0,0,1],[2,2,0,0,2,1,2],[0,0,1,1,1,2,0]],7],"P3XZ":[0,[[2,2,0,2,2,1,2],[0,0,2,0,1,0,0],[1,1,1,1,0,2,1]],9],"T9MW":[0,[[0,0,2,0,1,2,0],[1,2,1,1,0,0,1],[2,1,0,2,2,1,2]],10],"W6YD":[0,[[1,2,1,1,0,2,1],[2,1,0,0,2,1,2],[0,0,2,2,1,0,0]],12],"C8KP":[0,[[1,1,0,1,0,1,2],[0,0,2,2,1,2,0],[2,2,1,0,2,0,1]],13],"F7ZT":[0,[[0,1,0,1,0,1,0],[2,0,1,0,1,2,1],[1,2,2,2,2,0,2]],15],"Q3HR":[0,[[2,0,1,0,1,0,1],[1,2,2,2,2,1,2],[0,1,0,1,0,2,0]],16],"Z4DM":[0,[[2,0,0,2,1,1,2],[0,1,1,1,0,0,0],[1,2,2,0,2,2,1]],18],"K6TF":[0,[[0,1,1,1,0,2,0],[1,2,2,2,2,0,1],[2,0,0,0,1,1,2]],19],"H5WP":[0,[[2,0,1,2,1,2,1],[1,2,0,1,0,1,2],[0,1,2,0,2,0,0]],21],"X7JV":[0,[[1,1,2,2,2,0,2],[0,2,0,1,0,2,0],[2,0,1,0,1,1,1]],22],"D9QY":[0,[[0,2,1,1,0,0,0],[2,0,0,0,1,2,1],[1,1,2,2,2,1,2]],24],"T4ZK":[0,[[2,0,0,2,1,2,1],[1,1,2,0,2,0,2],[0,2,1,1,0,1,0]],25],"M8HF":[0,[[1,1,2,2,0,0,2],[0,2,1,1,2,2,0],[2,0,0,0,1,1,1]],26],"W3DQ":[0,[[1,1,0,1,0,1,0],[2,2,1,0,2,2,1],[0,0,2,2,1,0,2]],28],"C7NX":[0,[[2,0,1,2,1,0,1],[0,2,2,0,2,1,2],[1,1,0,1,0,2,0]],29],"Q5TM":[0,[[0,0,2,0,1,0,2],[1,1,0,1,2,1,0],[2,2,1,2,0,2,1]],31],"F4KP":[0,[[1,1,0,1,2,2,0],[2,2,1,2,0,0,1],[0,0,2,0,1,1,2]],32],"G6RC":[0,[[2,2,0,0,2,2,1],[0,0,2,2,1,1,2],[1,1,1,1,0,0,0]],34],"Y3MN":[0,[[0,2,2,0,2,0,2],[1,1,1,1,0,2,0],[2,0,0,2,1,1,1]],35],"K9FX":[0,[[1,2,0,1,0,2,0],[2,0,1,2,1,1,1],[0,1,2,0,2,0,2]],37],"R5PV":[0,[[0,0,2,0,1,2,1],[2,1,0,2,0,1,2],[1,2,1,1,2,0,0]],38],"X4CJ":[0,[[0,0,0,1,1,1,2],[1,2,2,0,2,0,0],[2,1,1,2,0,2,1]],39],"H6WZ":[0,[[2,0,0,0,1,1,0],[1,1,1,1,2,2,1],[0,2,2,2,0,0,2]],41],"V3KR":[0,[[0,2,1,1,2,0,1],[1,1,2,2,0,1,2],[2,0,0,0,1,2,0]],42],"P9XQ":[0,[[1,2,2,0,2,1,2],[2,0,0,2,1,2,0],[0,1,1,1,0,0,1]],44],"T5FC":[0,[[2,0,1,0,1,0,0],[0,1,2,2,0,2,1],[1,2,0,1,2,1,2]],45],"J8PN":[0,[[1,1,0,1,0,2,1],[0,2,2,2,2,0,2],[2,0,1,0,1,1,0]],47],"Q6ZM":[0,[[1,1,0,1,2,1,2],[2,0,1,0,1,2,0],[0,2,2,2,0,0,1]],48],"DEM4":[0,[[2,0,1,2,1,0,0],[0,2,0,1,0,2,1],[1,1,2,0,2,1,2]],49],"R4WP":[1,[[0,0,0,0,1,1,0],[1,1,1,1,0,2,1],[2,2,2,2,2,0,2]],2],"M6QY":[1,[[1,1,1,1,0,0,1],[2,2,2,2,2,1,2],[0,0,0,0,1,2,0]],5],"N7FC":[1,[[2,2,0,2,0,1,2],[0,0,2,0,1,0,0],[1,1,1,1,2,2,1]],8],"G4VN":[1,[[0,0,2,0,1,2,0],[1,1,1,2,0,0,1],[2,2,0,1,2,1,2]],11],"Y5JQ":[1,[[1,0,1,0,2,2,1],[2,2,2,2,0,0,2],[0,1,0,1,1,1,0]],14],"J9CX":[1,[[2,2,2,2,0,1,2],[0,1,0,1,1,2,0],[1,0,1,0,2,0,1]],17],"R8NG":[1,[[0,1,0,2,1,1,0],[2,0,1,1,2,2,1],[1,2,2,0,0,0,2]],20],"M3ZR":[1,[[2,0,1,1,2,0,1],[1,2,2,0,0,1,2],[0,1,0,2,1,2,0]],23],"P6YR":[1,[[2,2,0,2,2,1,2],[0,1,1,1,0,0,0],[1,0,2,0,1,2,1]],27],"J9VG":[1,[[0,1,1,1,0,1,0],[1,2,0,0,1,2,1],[2,0,2,2,2,0,2]],30],"Z8HW":[1,[[1,2,2,0,1,0,1],[2,0,0,2,2,1,2],[0,1,1,1,0,2,0]],33],"D7QK":[1,[[2,0,0,1,2,1,2],[0,1,1,2,0,0,0],[1,2,2,0,1,2,1]],36],"N8TG":[1,[[0,1,1,2,0,1,0],[2,0,0,1,1,2,1],[1,2,2,0,2,0,2]],40],"M7YD":[1,[[2,2,0,1,1,1,1],[1,0,2,0,2,0,2],[0,1,1,2,0,2,0]],43],"C4VH":[1,[[1,0,0,0,2,1,2],[0,1,2,2,1,0,0],[2,2,1,1,0,2,1]],46],"DEM8":[1,[[0,2,0,0,1,2,0],[2,0,1,1,2,1,1],[1,1,2,2,0,0,2]],50]};
+const app=document.querySelector("#app"), error=document.querySelector("#error");
+const headings=["Короткий ответ","Порядок событий","Герои и поступки","Художественная деталь","Причина и последствие","Литературное понятие","Открытый ответ"];
+let code="", state=null;
+const esc=v=>String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const norm=v=>String(v||"").trim().replace(/[.!?]+$/,"").trim().toLowerCase().replaceAll("ё","е").replace(/\s+/g," ");
+const formatNumber=n=>n.toLocaleString("ru-RU");
+const randomTag=()=>Array.from(crypto.getRandomValues(new Uint8Array(4)),n=>"23456789ABCDEFGHJKLMNPQRSTUVWXYZ"[n%32]).join("");
+const config=()=>roster[code];
+const key=()=>"dubrovsky-2026-v1/"+code;
+function read(){return JSON.parse(localStorage.getItem(key())||'{"reports":[],"draft":null}')}
+function save(next){
+ try{localStorage.setItem(key(),JSON.stringify(next));state=next;return true}
+ catch{error.textContent="Браузер не сохранил изменения. Освободи место или открой файл в другом браузере.";return false}
+}
+function show(markup,focus=true){
+ error.textContent="";app.innerHTML=markup;
+ if(focus){window.scrollTo(0,0);const heading=app.querySelector("h2");heading.tabIndex=-1;heading.focus({preventScroll:true});}
+}
+function login(){
+ show('<h2>Введите личный код</h2><form id="entry"><label for="code">Код от учителя</label><input class="code" id="code" type="text" maxlength="4" autocomplete="off" autocapitalize="characters" spellcheck="false" required><div class="bar"><button class="primary">Войти</button></div></form><p class="meta">Ответы и попытки сохраняются в этом браузере. Для продолжения открой этот же файл на том же устройстве.</p>',false);
+ app.querySelector("form").onsubmit=e=>{
+ e.preventDefault();code=app.querySelector("input").value.trim().toUpperCase();
+ if(!Object.hasOwn(roster,code)){error.textContent="Код не найден. Сверь его с кодом от учителя.";return}
+ try{state=read()}catch{error.textContent="Сохранённые попытки недоступны в этом браузере.";return}
+ if(save(state))home();
+ };
+}
+function home(){
+ const reports=state.reports.map((r,i)=>'<button data-report="'+i+'">Отчёт · попытка '+r.number+'</button>').join("");
+ const next=state.draft?"Продолжить попытку":state.reports.length?"Начать новую попытку":"Начать тест";
+ show('<h2>Участник '+code+'</h2><p>Сдано попыток '+state.reports.length+' из 3.</p><p>В каждой попытке семь заданий. За первые шесть заданий можно получить до 7 баллов. Открытый ответ проверит учитель.</p><div class="bar">'+(state.reports.length<3?'<button class="primary" id="start">'+next+'</button>':'')+reports+'<button id="exit">Выйти</button></div>');
+ app.querySelector("#exit").onclick=login;
+ app.querySelectorAll("[data-report]").forEach(el=>el.onclick=()=>report(state.reports[Number(el.dataset.report)]));
+ const start=app.querySelector("#start");
+ if(start)start.onclick=()=>{
+  if(!state.draft&&!save({...state,draft:{started:Date.now(),step:0,answers:{},hints:{}}}))return;
+  question();
+ };
+}
+function item(index,number=state.reports.length+1){
+ const [group,sets]=config();
+ return banks[group][index][sets[number-1][index]];
+}
+function hint(index,q){
+ if(!config()[0])return "";
+ if(index===1)return "Для первого вопроса представь события на линии времени. Для второго найди, какое событие упомянуто первым в опоре.";
+ return q[index===0?2:index===6?2:3]||"";
+}
+function orderStart(q,part){
+ const ids=q[2].map((_,i)=>i);
+ if(part===0&&ids.length===3)return [2,0,1];
+ if(ids.length===2)return part===0?[0,1]:[1,0];
+ return [0,2,1];
+}
+function choices(label,options,answer,name){
+ return '<fieldset><legend>'+esc(label)+'</legend>'+options.map((o,i)=>'<label class="option"><input type="radio" name="'+name+'" value="'+i+'" '+(i===answer?"checked":"")+'> <span>'+esc(o)+'</span></label>').join("")+'</fieldset>';
+}
+function orderUI(q,part,answer){
+ const label=part===0?"Как события произошли":"В каком порядке читатель узнаёт о событиях";
+ if(config()[0])return choices(part===0?"Что произошло раньше?":"О чём читатель узнаёт раньше?",q[2],answer,"part"+part);
+ const order=answer||orderStart(q,part);
+ return '<fieldset><legend>'+label+'</legend><ol class="stack">'+order.map((v,i)=>'<li><span>'+(i+1)+'. '+esc(q[2][v])+'</span><span class="actions">'+[-1,1].map(dir=>'<button type="button" title="'+(dir<0?"Выше":"Ниже")+'" aria-label="'+(dir<0?"Выше: ":"Ниже: ")+esc(q[2][v])+'" data-move="'+[part,i,dir].join(",")+'" '+(!order[i+dir]&&order[i+dir]!==0?"disabled":"")+'>'+(dir<0?"↑":"↓")+'</button>').join("")+'</span></li>').join("")+'</ol><button type="button" data-accept="'+part+'">'+(answer?"Порядок выбран ✓":"Подтвердить порядок")+'</button></fieldset>';
+}
+function answered(i,a){
+ if(a==null)return false;
+ if(i===0)return Boolean(a.trim());
+ if(i===6)return Array.isArray(a)?a.every(x=>x?.trim())&&a.length===3:Boolean(a.trim());
+ if(i===1||(i===4&&config()[0]))return a[0]!=null&&a[1]!=null;
+ return true;
+}
+function question(focus=true){
+ const d=state.draft,i=d.step,q=item(i),a=d.answers[i],hasSupport=config()[0];
+ let fields="";
+ if(i===0)fields='<p>'+esc(q[0])+'</p><label for="response">Твой ответ</label><input id="response" type="text" maxlength="70" value="'+esc(a)+'">';
+ else if(i===1)fields='<aside><strong>'+esc(q[0])+'</strong><br>'+esc(q[1])+'</aside>'+orderUI(q,0,a?.[0])+orderUI(q,1,a?.[1]);
+ else if(i===6){
+  fields='<p>'+esc(q[0])+'</p>';
+  const prompts=hasSupport?q[1]:["Твой ответ · 3–5 предложений"];
+  fields+=prompts.map((p,j)=>'<label for="response'+j+'">'+esc(p)+'</label><textarea id="response'+j+'" maxlength="'+(hasSupport?700:2100)+'">'+esc(hasSupport?a?.[j]:a)+'</textarea>').join("");
+ }
+ else if(i===4&&hasSupport)fields=q.slice(0,2).map((part,j)=>choices(part[0],part[1],a?.[j],"part"+j)).join("");
+ else fields=choices(q[0],q[1],a,"choice");
+ const h=hint(i,q);
+ show('<h2>'+headings[i]+'</h2><p class="meta">Попытка '+(state.reports.length+1)+' из 3 · Задание '+(i+1)+' из 7</p><nav aria-label="Задания">'+headings.map((title,j)=>'<button type="button" aria-label="'+(j+1)+'. '+title+'" data-step="'+j+'" '+(i===j?'aria-current="step"':'')+' class="'+(answered(j,d.answers[j])?'done':'')+'">'+(j+1)+'</button>').join("")+'</nav>'+fields+(h?'<div class="bar"><button id="hint" aria-expanded="'+Boolean(d.hints[i])+'">'+(d.hints[i]?"Скрыть подсказку":"Подсказка")+'</button></div><aside id="hint-text" '+(d.hints[i]?"":"hidden")+'>'+esc(h)+'</aside>':'')+'<div class="bar"><button id="home">К попыткам</button>'+(i?'<button data-step="'+(i-1)+'">Назад</button>':'')+(i<6?'<button class="primary" data-step="'+(i+1)+'">Далее</button>':'<button class="primary" id="submit">Сдать работу</button>')+'</div>',focus);
+ app.querySelectorAll("[data-step]").forEach(el=>el.onclick=()=>{if(update({step:Number(el.dataset.step)}))question()});
+ app.querySelector("#home").onclick=home;
+ const set=v=>update({answers:{...state.draft.answers,[i]:v}});
+ const setPart=(part,v)=>{const value=[...(state.draft.answers[i]||[null,null])];value[part]=v;return set(value)};
+ app.querySelectorAll('input[type="radio"]').forEach(el=>el.onchange=()=>el.name==="choice"?set(Number(el.value)):setPart(Number(el.name.slice(-1)),Number(el.value)));
+ app.querySelectorAll('input[type="text"],textarea').forEach((el,j)=>el.oninput=()=>{
+  if(i===6&&hasSupport){const value=[...(state.draft.answers[i]||["","",""])];value[j]=el.value;set(value)}
+  else set(el.value);
+ });
+ app.querySelectorAll("[data-move]").forEach(el=>el.onclick=()=>{
+  const [part,from,dir]=el.dataset.move.split(",").map(Number),order=[...(state.draft.answers[i]?.[part]||orderStart(q,part))];
+  [order[from],order[from+dir]]=[order[from+dir],order[from]];
+  const scroll=window.scrollY;
+  if(setPart(part,order)){question(false);window.scrollTo(0,scroll);const target=app.querySelector('[data-move="'+[part,from+dir,dir].join(",")+'"]:not([disabled])')||app.querySelector('[data-accept="'+part+'"]');target.focus({preventScroll:true});}
+ });
+ app.querySelectorAll("[data-accept]").forEach(el=>el.onclick=()=>{const p=Number(el.dataset.accept);if(setPart(p,state.draft.answers[i]?.[p]||orderStart(q,p)))el.textContent="Порядок выбран ✓"});
+ const hButton=app.querySelector("#hint");
+ if(hButton)hButton.onclick=()=>{
+  const panel=app.querySelector("#hint-text");
+  if(panel.hidden&&!state.draft.hints[i]&&!update({hints:{...state.draft.hints,[i]:true}}))return;
+  panel.hidden=!panel.hidden;hButton.textContent=panel.hidden?"Подсказка":"Скрыть подсказку";hButton.setAttribute("aria-expanded",String(!panel.hidden));
+ };
+ const submit=app.querySelector("#submit");
+ if(submit)submit.onclick=submitWork;
+}
+function update(patch){
+ const next={...state,draft:{...state.draft,...patch}};
+ if(!save(next))return false;
+ app.querySelectorAll("nav [data-step]").forEach(el=>{
+  const i=Number(el.dataset.step);
+  el.classList.toggle("done",answered(i,state.draft.answers[i]));
+ });
+ return true;
+}
+function parts(i,q,answer){
+ if(i===0)return [[q[0],answer??"Без ответа",q[1].split("|").some(x=>norm(x)===norm(answer)),1]];
+ if(i===1)return ["Как события произошли","В каком порядке читатель узнаёт о событиях"].map((p,j)=>{
+  const v=answer?.[j],expected=q[j+3];
+  return [p,Array.isArray(v)?v.map(x=>q[2][x]).join(" → "):q[2][v]??"Без ответа",config()[0]?v===expected[0]:JSON.stringify(v)===JSON.stringify(expected),1];
+ });
+ if(i===4&&config()[0])return q.slice(0,2).map(([p,o,k],j)=>[p,o[answer?.[j]]??"Без ответа",answer?.[j]===k,.5]);
+ return [[q[0],q[1][answer]??"Без ответа",answer===q[2],1]];
+}
+function submitWork(){
+ const d=state.draft,missing=headings.findIndex((_,i)=>!answered(i,d.answers[i]));
+ if(missing!==-1){
+  if(update({step:missing})){
+   question();
+   const notice=document.createElement("aside");
+   notice.setAttribute("role","alert");
+   notice.textContent="Задание "+(missing+1)+" ещё не завершено. "+(missing===1?"Укажи оба порядка.":"Дополни ответ, затем снова нажми «Сдать работу».");
+   app.querySelector("h2").after(notice);
+  }
+  return;
+ }
+ show('<h2>Сдать работу?</h2><p>Все семь заданий заполнены. После сдачи откроется отчёт с результатом.</p><div class="bar"><button type="button" id="edit">Вернуться к заданию</button><button type="button" class="primary" id="confirm-submit">Подтвердить сдачу</button></div>');
+ app.querySelector("#edit").onclick=()=>question();
+ app.querySelector("#confirm-submit").onclick=finishWork;
+}
+function finishWork(){
+ const d=state.draft;
+ if(!d)return;
+ const number=state.reports.length+1,seconds=Math.max(0,Math.floor((Date.now()-d.started)/1000));
+ const issues=[];let score=0;
+ for(let i=0;i<6;i++){
+  const q=item(i);
+  for(const [prompt,answer,correct,weight] of parts(i,q,d.answers[i])){
+   if(correct)score+=weight;
+   else issues.push({i,prompt,answer,context:i===1?q[1]:""});
+  }
+ }
+ const id=code+"-"+number+"-"+Math.floor(seconds/60)+"m"+String(seconds%60).padStart(2,"0")+"s-"+randomTag();
+ const r={number,seconds,id,score,issues,hints:d.hints,open:d.answers[6],set:(config()[2]-1)*3+number};
+ if(save({reports:[...state.reports,r],draft:null}))report(r);
+}
+function report(r){
+ const open=item(6,r.number),duration=Math.floor(r.seconds/60)+" мин "+String(r.seconds%60).padStart(2,"0")+" сек";
+ const issues=r.issues.map(x=>'<div class="issue"><strong>Задание '+(x.i+1)+' · '+headings[x.i]+'</strong>'+(x.context?'<p>'+esc(x.context)+'</p>':'')+'<p>'+esc(x.prompt)+'</p><p class="answer">Ответ: '+esc(x.answer)+'</p></div>').join("");
+ const answers=Array.isArray(r.open)?r.open.map((v,i)=>'<h3>'+esc(open[1][i])+'</h3><p class="answer">'+esc(v)+'</p>').join(""):'<p class="answer">'+esc(r.open)+'</p>';
+ const hints=Object.keys(r.hints).map(x=>Number(x)+1);
+ show('<article><h2>Результат работы</h2><p>Участник <strong>'+code+'</strong> · Попытка '+r.number+' из 3 · Комплект '+String(r.set).padStart(3,"0")+'</p><p class="report-code">Код отчёта <strong>'+r.id+'</strong><br>Время от начала до сдачи '+duration+'</p><p><strong class="score">'+formatNumber(r.score)+' из 7</strong><br>Задания с автоматической проверкой</p><section class="report-part"><h3>Задания с ошибками</h3>'+(issues||"<p>Нет ошибок в заданиях с автоматической проверкой.</p>")+'</section><section class="report-part"><h3>Открытый ответ · на проверке у учителя</h3><p>'+esc(open[0])+'</p>'+answers+'</section>'+(hints.length?'<p>Подсказка открыта в заданиях '+hints.join(", ")+'</p>':'')+'</article><div class="screen"><div class="bar"><button class="primary" id="pdf">Сохранить PDF</button><button id="back">К попыткам</button></div><p class="meta">В окне печати выбери сохранение в PDF. Отправь учителю один файл.</p></div>');
+ app.querySelector("#back").onclick=home;
+ app.querySelector("#pdf").onclick=()=>{const title=document.title;document.title="Dubrovsky-"+r.id;window.print();document.title=title;};
+}
+login();
+</script>
+</body>
+</html>
